@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Tag Generator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a more polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d3748; /* gray-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a5568; /* gray-600 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #718096; /* gray-500 */
+        }
+        /* Ensure code block respects newlines */
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased min-h-screen flex flex-col">
+
+    <div class="container max-w-7xl mx-auto p-4 flex-grow flex flex-col">
+        <!-- Header -->
+        <header class="text-center mb-4">
+            <h1 class="text-3xl sm:text-4xl font-bold text-cyan-400">
+                Open Graph (OG) Tag Generator
+            </h1>
+            <p class="text-lg text-gray-400 mt-2">
+                Create meta tags for social media sharing (Facebook, Twitter, LinkedIn, etc.)
+            </p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-grow min-h-0">
+
+            <!-- Left Column: Input Form -->
+            <div class="bg-gray-800 p-4 rounded-lg shadow-2xl overflow-y-auto">
+                <form id="og-form" class="space-y-3">
+                    
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-gray-300 mb-1">Title</label>
+                        <input type="text" id="title" name="title" placeholder="Your Page Title" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition">
+                        <p class="text-xs text-gray-400 mt-1">This is the main title that appears in the social media post. It's the most prominent text.</p>
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-300 mb-1">Description</label>
+                        <textarea id="description" name="description" rows="2" placeholder="A brief description of your page (approx. 155 chars)" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition"></textarea>
+                        <p class="text-xs text-gray-400 mt-1">This is the short summary that appears below the title. Aim for 1-2 sentences.</p>
+                    </div>
+
+                    <div>
+                        <label for="image-url" class="block text-sm font-medium text-gray-300 mb-1">Image URL</label>
+                        <input type="text" id="image-url" name="image-url" placeholder="https://your-domain.com/image.jpg" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition">
+                        <p class="text-xs text-gray-400 mt-1">Provide a direct link to the image you want to show. Recommended size is 1200x630 pixels.</p>
+                    </div>
+
+                    <div>
+                        <label for="canonical-url" class="block text-sm font-medium text-gray-300 mb-1">Canonical URL</label>
+                        <input type="text" id="canonical-url" name="canonical-url" placeholder="https://your-domain.com/this-page" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition">
+                        <p class="text-xs text-gray-400 mt-1">This is the full, permanent link to the webpage you are sharing.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="type" class="block text-sm font-medium text-gray-300 mb-1">Content Type</label>
+                            <select id="type" name="type" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition">
+                                <option value="website" selected>Website</option>
+                                <option value="article">Article</option>
+                                <option value="product">Product</option>
+                                <option value="video.movie">Video / Movie</option>
+                                <option value="book">Book</option>
+                            </select>
+                            <p class="text-xs text-gray-400 mt-1">Tells social media what kind of content this is, like an 'article' or 'website'.</p>
+                        </div>
+                        <div>
+                            <label for="site-name" class="block text-sm font-medium text-gray-300 mb-1">Site Name</label>
+                            <input type="text" id="site-name" name="site-name" placeholder="Your Website Name" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition">
+                            <p class="text-xs text-gray-400 mt-1">The overall name of your website (e.g., "My Awesome Blog"), not the title of the page.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-700">
+                        <h3 class="text-lg font-semibold text-cyan-400 mb-2">Twitter Card Details</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="twitter-card" class="block text-sm font-medium text-gray-300 mb-1">Card Type</label>
+                                <select id="twitter-card" name="twitter-card" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition">
+                                    <option value="summary_large_image" selected>Summary with Large Image</option>
+                                    <option value="summary">Summary</option>
+                                    <!-- <option value="app">App</option> -->
+                                    <!-- <option value="player">Player</option> -->
+                                </select>
+                                <p class="text-xs text-gray-400 mt-1">Choose 'Large Image' for a big photo or 'Summary' for a small square one.</p>
+                            </div>
+                            <div>
+                                <label for="twitter-site" class="block text-sm font-medium text-gray-300 mb-1">Twitter Site Handle</label>
+                                <input type="text" id="twitter-site" name="twitter-site" placeholder="@YourSiteHandle" class="w-full bg-gray-700 border border-gray-600 rounded-md shadow-sm p-2.5 text-white focus:ring-cyan-500 focus:border-cyan-500 transition">
+                                <p class="text-xs text-gray-400 mt-1">The main Twitter @username for your website or brand (e.g., @Twitter).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Right Column: Output -->
+            <div class="bg-gray-800 p-4 rounded-lg shadow-2xl flex flex-col">
+                <h2 class="text-xl font-semibold text-white mb-3">Generated Meta Tags</h2>
+                <div class="flex-grow bg-gray-900 rounded-md p-3 min-h-[200px] overflow-y-auto">
+                    <pre id="output-code" class="text-sm text-cyan-300 font-mono"></pre>
+                </div>
+                <button id="copy-button" class="mt-3 w-full bg-cyan-600 text-white font-bold py-2.5 px-4 rounded-lg hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-opacity-50 transition duration-300">
+                    Copy to Clipboard
+                </button>
+                <p id="copy-message" class="text-green-400 text-center mt-2 h-5"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get all elements
+            const form = document.getElementById('og-form');
+            const outputCodeElement = document.getElementById('output-code');
+            const copyButton = document.getElementById('copy-button');
+            const copyMessage = document.getElementById('copy-message');
+
+            // --- Helper function to escape HTML attributes ---
+            function escapeHTML(str) {
+                if (!str) return '';
+                return str.replace(/[&<>"']/g, function(match) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;'
+                    }[match];
+                });
+            }
+
+            // --- Main function to generate tags ---
+            function generateTags() {
+                // Get values from form
+                const title = document.getElementById('title').value;
+                const description = document.getElementById('description').value;
+                const imageUrl = document.getElementById('image-url').value;
+                const url = document.getElementById('canonical-url').value;
+                const type = document.getElementById('type').value;
+                const siteName = document.getElementById('site-name').value;
+                const twitterCard = document.getElementById('twitter-card').value;
+                const twitterSite = document.getElementById('twitter-site').value;
+                
+                let tags = [];
+
+                // --- Standard Open Graph Tags ---
+                if (title) {
+                    tags.push(`<meta property="og:title" content="${escapeHTML(title)}">`);
+                }
+                if (description) {
+                    tags.push(`<meta property="og:description" content="${escapeHTML(description)}">`);
+                }
+                if (imageUrl) {
+                    tags.push(`<meta property="og:image" content="${escapeHTML(imageUrl)}">`);
+                    // Add image structured properties
+                    if (twitterCard === 'summary_large_image') {
+                        tags.push(`<meta property="og:image:width" content="1200">`);
+                        tags.push(`<meta property="og:image:height" content="630">`);
+                    } else {
+                        tags.push(`<meta property="og:image:width" content="600">`);
+                        tags.push(`<meta property="og:image:height" content="600">`);
+                    }
+                }
+                if (url) {
+                    tags.push(`<meta property="og:url" content="${escapeHTML(url)}">`);
+                }
+                if (type) {
+                    tags.push(`<meta property="og:type" content="${escapeHTML(type)}">`);
+                }
+                if (siteName) {
+                    tags.push(`<meta property="og:site_name" content="${escapeHTML(siteName)}">`);
+                }
+
+                // --- Twitter Card Tags ---
+                if (twitterCard) {
+                    tags.push(`<meta name="twitter:card" content="${escapeHTML(twitterCard)}">`);
+                }
+                // Twitter tags often mirror OG tags, which is recommended
+                if (title) {
+                    tags.push(`<meta name="twitter:title" content="${escapeHTML(title)}">`);
+                }
+                if (description) {
+                    tags.push(`<meta name="twitter:description" content="${escapeHTML(description)}">`);
+                }
+                if (imageUrl) {
+                    tags.push(`<meta name="twitter:image" content="${escapeHTML(imageUrl)}">`);
+                }
+                if (twitterSite) {
+                    tags.push(`<meta name="twitter:site" content="${escapeHTML(twitterSite)}">`);
+                }
+
+                // Display the tags
+                outputCodeElement.textContent = tags.join('\n\n');
+            }
+
+            // --- Event Listeners ---
+            
+            // Generate tags on any form input
+            form.addEventListener('input', generateTags);
+
+            // Copy to clipboard
+            copyButton.addEventListener('click', () => {
+                const textToCopy = outputCodeElement.textContent;
+                
+                if (!textToCopy) {
+                    copyMessage.textContent = 'Nothing to copy!';
+                    setTimeout(() => { copyMessage.textContent = ''; }, 2000);
+                    return;
+                }
+
+                // Use the clipboard fallback for iFrame compatibility
+                try {
+                    const tempTextArea = document.createElement('textarea');
+                    tempTextArea.value = textToCopy;
+                    tempTextArea.style.position = 'absolute';
+                    tempTextArea.style.left = '-9999px';
+                    document.body.appendChild(tempTextArea);
+                    tempTextArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempTextArea);
+
+                    copyMessage.textContent = 'Copied to clipboard!';
+                    copyButton.textContent = 'Copied!';
+                    
+                    setTimeout(() => {
+                        copyMessage.textContent = '';
+                        copyButton.textContent = 'Copy to Clipboard';
+                    }, 2000);
+
+                } catch (err) {
+                    console.error('Failed to copy text: ', err);
+                    copyMessage.textContent = 'Copy failed. See console.';
+                    setTimeout(() => { copyMessage.textContent = ''; }, 2000);
+                }
+            });
+
+            // Initial call to populate on load
+            generateTags();
+        });
+    </script>
+</body>
+</html>
